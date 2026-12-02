@@ -1,0 +1,15 @@
+.git
+.github
+.gitignore
+.nojekyll
+.assetsignore
+wrangler.jsonc
+vercel.json
+docs
+scripts
+examples
+README.md
+SECURITY.md
+LICENSE
+vendor/README.md
+node_modules
