@@ -42,7 +42,7 @@ h1,h2,h3,h4{margin:0}
 .brand{font-size:1rem;font-weight:600;white-space:nowrap}
 .top-title{font-weight:600;text-align:center;opacity:0;transform:translateY(6px);transition:opacity .25s,transform .35s var(--ease);white-space:nowrap}
 .top.collapsed .top-title{opacity:1;transform:none}
-.top.collapsed .brand{opacity:0}
+.top.collapsed .brand,.top.collapsed .tag-demo{opacity:0}
 .brand{transition:opacity .25s}
 .tag-demo{font-size:.75rem;color:var(--text-2);background:var(--surface-2);border-radius:999px;padding:1px 8px;white-space:nowrap}
 .wrap{max-width:1180px;margin:0 auto;padding:4px 24px 80px}

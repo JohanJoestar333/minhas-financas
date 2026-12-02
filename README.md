@@ -5,7 +5,7 @@
 **A private personal-finance dashboard that reads your bank statements right in the browser.**
 Drop in a PDF, OFX or CSV from your bank and get charts, budgets, goals and a yearly recap, all without a server.
 
-[**▶ Try the live demo**](https://your-site.com/financas/?demo) · fake data, nothing to install
+[**▶ Try the live demo**](https://minhas-financas.johannentrepreneur.workers.dev/?demo) · fake data, nothing to install
 
 <img src="docs/screenshots/demo.gif" alt="Demo: scrolling the dashboard, switching chart type, changing accent color and theme, opening the yearly recap" width="760">
 
@@ -48,9 +48,18 @@ Drop in a PDF, OFX or CSV from your bank and get charts, budgets, goals and a ye
 
 Details, limits and recommended server headers: [SECURITY.md](SECURITY.md).
 
+## Quality assurance
+
+The app was tested like a real product before release. Everything is in [`docs/qa/`](docs/qa):
+
+- [Test plan](docs/qa/test-plan.md): scope, risks, environments and what's out of scope
+- [Test cases](docs/qa/test-cases.md): written in Given / When / Then, each with a test priority
+- [Test execution report](docs/qa/test-execution-report.md): results of the release 1.0 run
+- [Bug log](docs/qa/bugs.md): every bug found and how it was fixed
+
 ## Install on your phone
 
-Open the live demo (or your own copy on GitHub Pages) once with internet, then:
+Open the app (your own copy, or the live demo) once with internet, then:
 
 - **iPhone:** on the first visit the app shows a short step-by-step guide (it detects iOS 26's new ⋯ menu, older iOS, Chrome on iPhone and in-app browsers like WhatsApp). In short: Safari → **⋯ → Share → Add to Home Screen**, keep **Open as Web App** on. You can reopen the guide anytime from ☰ → **Instalar app**.
 - **Android / desktop Chrome:** use **Install app** in the browser menu or in the app's ☰ menu.
@@ -71,13 +80,13 @@ Banco do Brasil bills are protected with the first 5 digits of your CPF. The app
 No build step and no dependencies to install:
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/minhas-financas.git
+git clone https://github.com/JohanJoestar333/minhas-financas.git
 open minhas-financas/index.html   # or just double-click it
 ```
 
 Opening the file directly works, but offline mode and installing need it to be served over http(s). Locally, run `python3 -m http.server` in the folder and open `http://localhost:8000`.
 
-On first open it loads fictional demo data. To try importing, use the sample files in [`examples/`](examples). Your own data replaces the demo as soon as you clear it (☰ → *Apagar todos os dados*), or set `DEMO = false` at the top of `js/core.js`.
+On first open you get the welcome screen. Add `?demo` to the address to load fictional data instead, and use the sample files in [`examples/`](examples) to try importing. Importing your own file replaces the demo data.
 
 > Chart.js and pdf.js live in `vendor/`. If that folder is empty, run `sh scripts/vendor.sh` once to download them.
 
@@ -108,12 +117,15 @@ js/                   Plain scripts, loaded in this order and sharing one global
 vendor/               Chart.js and pdf.js (bundled, no CDN)
 examples/             Fictional OFX and CSV files for testing imports
 scripts/              Screenshot and GIF generator (Playwright)
+docs/qa/              Test plan, test cases, execution report and bug log
 docs/screenshots/     Images used in this README
 ```
 
 ## Host it on your own website
 
-The app is a static folder, so any host works (your own site, Netlify, Vercel, GitHub Pages…). It needs **https** for offline mode, installing and Gmail.
+The app is a static folder, so any host works (Cloudflare, Netlify, Vercel, GitHub Pages, your own site…). It needs **https** for offline mode, installing and Gmail.
+
+The live demo runs on **Cloudflare Workers** (free plan), deployed from this repo on every push. `wrangler.jsonc` publishes the folder as a static site, `.assetsignore` keeps docs and scripts off the live site, and `_headers` sets the security headers.
 
 1. Run `sh scripts/vendor.sh` once to download Chart.js and pdf.js into `vendor/`.
 2. Copy the whole folder to your site, for example to `public/financas/` in a Vite/React project, so it's served at `https://your-site.com/financas/`.

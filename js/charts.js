@@ -80,7 +80,8 @@ function drawCatChart(rows, out){
     o.indexAxis = 'y';
     o.scales.y.grid.display = false;
     o.scales.x.ticks.callback = v => fmtK(v);
-    o.scales.y.ticks.callback = function(v){ return this.getLabelForValue(v); };
+    // Mostra o nome de todas as categorias (o padrão do eixo pulava uma sim, uma não)
+    o.scales.y.ticks = {...o.scales.y.ticks, autoSkip:false, maxTicksLimit:undefined, callback(v){ return this.getLabelForValue(v); }};
     o.plugins.tooltip.callbacks = {label: c => ' ' + fmt(c.raw)};
     mk('chCat', {type:'bar', data:{labels:rows.map(r => r[0]), datasets:[{data:rows.map(r => r[1]), backgroundColor:rows.map(r => catColor(r[0])), borderRadius:10, borderSkipped:false, maxBarThickness:18}]}, options:o});
   }

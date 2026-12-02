@@ -1,6 +1,6 @@
 /* Minhas Finanças · Service worker: guarda o app inteiro (com as bibliotecas em vendor/) para funcionar offline.
    Ao publicar uma versão nova, aumente VERSION para os aparelhos atualizarem. */
-const VERSION = 'v6';
+const VERSION = 'v7';
 const CACHE = `financas-${VERSION}`;
 const APP = [
   './', 'index.html', 'manifest.webmanifest', 'css/styles.css',
