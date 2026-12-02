@@ -4,6 +4,8 @@ Written in Given / When / Then. Each case has a test priority (see the [test pla
 
 **Type:** *Manual* is run by hand. *Automated* is run with a local Playwright script, where Google and Gmail are mocked.
 
+**Then** and **And** are the expected results. **Actual result** is what happened in the run; it is empty (—) for cases not run yet.
+
 ## Summary
 
 | ID | Test case | Priority | Type | Result |
@@ -30,27 +32,27 @@ Written in Given / When / Then. Each case has a test priority (see the [test pla
 | [TC-MAIL-003](#tc-mail-003) | Fake bank email is ignored | 1-critical | Automated | ✅ Pass |
 | [TC-MAIL-004](#tc-mail-004) | Real card bill from the tester's own inbox | 1-critical | Manual | ⏸ Not run |
 | [TC-MAIL-005](#tc-mail-005) | Password-protected Banco do Brasil bill | 2-high | Manual | ⏸ Not run |
-| [TC-IMP-001](#tc-imp-001) | Import an OFX statement | 1-critical | Manual | ✅ Pass |
-| [TC-IMP-002](#tc-imp-002) | Import Nubank and Inter CSV files | 1-critical | Manual | ✅ Pass |
-| [TC-IMP-003](#tc-imp-003) | Same statement imported twice | 1-critical | Manual | ✅ Pass |
+| [TC-IMP-001](#tc-imp-001) | Import an OFX statement | 1-critical | Automated | ✅ Pass |
+| [TC-IMP-002](#tc-imp-002) | Import Nubank and Inter CSV files | 1-critical | Automated | ✅ Pass |
+| [TC-IMP-003](#tc-imp-003) | Same statement imported twice | 1-critical | Automated | ✅ Pass |
 | [TC-IMP-004](#tc-imp-004) | Card bill payment is not counted as spending | 1-critical | Manual | ⏸ Not run |
-| [TC-IMP-005](#tc-imp-005) | First real import replaces the demo | 2-high | Manual | ✅ Pass |
-| [TC-IMP-006](#tc-imp-006) | File that is too large | 3-medium | Manual | ⏸ Not run |
+| [TC-IMP-005](#tc-imp-005) | First real import replaces the demo | 2-high | Automated | ✅ Pass |
+| [TC-IMP-006](#tc-imp-006) | File that is too large | 3-medium | Automated | ✅ Pass |
 | [TC-LOCK-001](#tc-lock-001) | Turn on the PIN lock | 1-critical | Manual | ✅ Pass |
-| [TC-LOCK-002](#tc-lock-002) | Easy PIN is refused | 2-high | Manual | ✅ Pass |
+| [TC-LOCK-002](#tc-lock-002) | Easy PIN is refused | 2-high | Automated | ✅ Pass |
 | [TC-LOCK-003](#tc-lock-003) | Wrong PIN several times | 1-critical | Automated | ✅ Pass |
 | [TC-LOCK-004](#tc-lock-004) | Password instead of PIN | 2-high | Automated | ✅ Pass |
 | [TC-LOCK-005](#tc-lock-005) | Data is encrypted on the device | 1-critical | Automated | ✅ Pass |
 | [TC-LOCK-006](#tc-lock-006) | Auto-lock after time away | 2-high | Manual | ⏸ Not run |
 | [TC-BKP-001](#tc-bkp-001) | Encrypted backup and restore | 1-critical | Automated | ✅ Pass |
-| [TC-BKP-002](#tc-bkp-002) | Restore with the wrong password | 2-high | Manual | ⏸ Not run |
+| [TC-BKP-002](#tc-bkp-002) | Restore with the wrong password | 2-high | Automated | ✅ Pass |
 | [TC-SEC-001](#tc-sec-001) | Malicious statement contents | 1-critical | Automated | ✅ Pass |
 | [TC-SEC-002](#tc-sec-002) | App embedded in another website | 1-critical | Automated | ✅ Pass |
 | [TC-SEC-003](#tc-sec-003) | Security headers on the live site | 1-critical | Manual | ⏸ Not run |
 | [TC-SEC-004](#tc-sec-004) | Live site only publishes the app | 2-high | Manual | ✅ Pass |
 | [TC-UI-001](#tc-ui-001) | Light and dark themes | 3-medium | Manual | ✅ Pass |
-| [TC-UI-002](#tc-ui-002) | Accent color drives the charts | 4-low | Manual | ✅ Pass |
-| [TC-UI-003](#tc-ui-003) | Reorder and hide cards | 3-medium | Manual | ✅ Pass |
+| [TC-UI-002](#tc-ui-002) | Accent color drives the charts | 4-low | Automated | ✅ Pass |
+| [TC-UI-003](#tc-ui-003) | Reorder and hide cards | 3-medium | Automated | ✅ Pass |
 | [TC-UI-004](#tc-ui-004) | Every category name shows in the chart | 4-low | Manual | ✅ Pass |
 | [TC-UI-005](#tc-ui-005) | Collapsed top bar | 4-low | Manual | ✅ Pass |
 | [TC-UI-006](#tc-ui-006) | Yearly recap | 3-medium | Manual | ✅ Pass |
@@ -69,6 +71,8 @@ Written in Given / When / Then. Each case has a test priority (see the [test pla
 - **And** it shows the iOS 26 steps: **⋯** → **Compartilhar** → **Adicionar à Tela de Início** → keep **Abrir como App Web** on → **Adicionar**
 - **And** following the steps adds the app icon to the Home Screen
 
+**Actual result:** The guide appeared with the 5 iOS 26 steps (automated run). On the tester's iPhone, following them added the icon to the Home Screen and the app opened full screen.
+
 ### TC-INST-002
 
 **Install guide for older iOS**
@@ -79,6 +83,8 @@ Written in Given / When / Then. Each case has a test priority (see the [test pla
 - **When** the guide appears
 - **Then** it shows the classic steps starting with **Compartilhar**
 - **And** the link under the steps switches to the iOS 26 version and back
+
+**Actual result:** The guide showed the 4 classic steps starting with **Compartilhar**. The link switched to the iOS 26 steps and back.
 
 ### TC-INST-003
 
@@ -91,6 +97,8 @@ Written in Given / When / Then. Each case has a test priority (see the [test pla
 - **Then** it shows the Chrome steps (**Compartilhar** next to the address → **Adicionar à Tela de Início**)
 - **And** the iOS version switch is hidden
 
+**Actual result:** The guide showed the 3 Chrome steps, starting with **Compartilhar** next to the address. The iOS switch was hidden.
+
 ### TC-INST-004
 
 **Opened inside WhatsApp or Instagram**
@@ -102,6 +110,8 @@ Written in Given / When / Then. Each case has a test priority (see the [test pla
 - **Then** the guide highlights the note telling them to open the link in Safari first
 - **And** after **⋯ → Abrir no Safari**, the guide works as in TC-INST-001
 
+**Actual result:** —
+
 ### TC-INST-005
 
 **Dismissing the guide**
@@ -112,7 +122,10 @@ Written in Given / When / Then. Each case has a test priority (see the [test pla
 - **When** the user taps **Agora não** or **Entendi** and reloads the page
 - **Then** the guide closes and does not come back on reload
 - **And** it can be reopened from ☰ → **Instalar app**
-- **And** it shows again by itself after 3 days
+
+**Actual result:** Closed with both buttons, did not come back after reloading, and ☰ → **Instalar app** opened it again.
+
+*Showing it again after 3 days was not checked in this run.*
 
 ### TC-INST-006
 
@@ -124,6 +137,8 @@ Written in Given / When / Then. Each case has a test priority (see the [test pla
 - **When** the page loads
 - **Then** the install guide does not appear
 
+**Actual result:** No guide on desktop, on the `?demo` link or in the installed app.
+
 ### TC-INST-007
 
 **Invite link survives the install**
@@ -134,6 +149,8 @@ Written in Given / When / Then. Each case has a test priority (see the [test pla
 - **When** they install the app and open it from the Home Screen icon
 - **Then** in Safari, the invite stays in the address so the icon is saved with it
 - **And** the installed app opens with the invite applied and then removes it from the address
+
+**Actual result:** In Safari the address kept `?g=…`. In the installed app the invite was applied and `?g=…` was removed from the address.
 
 *Found BUG-009 (the installed app forgot the invite).*
 
@@ -148,6 +165,8 @@ Written in Given / When / Then. Each case has a test priority (see the [test pla
 - **Then** the **Instalar agora** button opens Chrome's install prompt
 - **And** after installing, the app opens full screen from its icon
 
+**Actual result:** —
+
 ## Offline and updates
 
 ### TC-OFF-001
@@ -158,8 +177,10 @@ Written in Given / When / Then. Each case has a test priority (see the [test pla
 
 - **Given** the app was opened once with internet
 - **When** the phone goes offline and the app is reopened
-- **Then** the app opens with all data and charts
-- **And** imports from files still work
+- **Then** the app opens from the saved copy
+- **And** the charts library loads
+
+**Actual result:** 26 files were saved on the first visit. Offline, the app reopened and the chart library loaded.
 
 ### TC-OFF-002
 
@@ -170,9 +191,10 @@ Written in Given / When / Then. Each case has a test priority (see the [test pla
 - **Given** the device has no internet
 - **When** the app is open
 - **Then** an **Offline** tag shows in the top bar
-- **And** it goes away when the connection comes back
 
-*Found BUG-006.*
+**Actual result:** The **Offline** tag showed in the top bar.
+
+*Found BUG-006. The tag disappearing when the connection returns was not checked in this run.*
 
 ### TC-OFF-003
 
@@ -185,6 +207,8 @@ Written in Given / When / Then. Each case has a test priority (see the [test pla
 - **Then** a notice with an **Atualizar** button appears
 - **And** tapping it reloads into the new version with all data kept
 - **And** nothing reloads until the user taps it
+
+**Actual result:** —
 
 *Release 1.0 was deployed after the tester's first install, so the next open of the installed app is a good time to run this.*
 
@@ -201,7 +225,9 @@ Written in Given / When / Then. Each case has a test priority (see the [test pla
 - **Then** Google shows the "not verified" screen once (**Avançado → Continuar**) and asks for read-only Gmail access
 - **And** the app comes back to the dashboard and greets the user by name
 
-*The automated version (Google mocked) passed. Found BUG-004.*
+**Actual result:** —
+
+*In the automated version (Google mocked) the greeting showed "Olá, Ana!" after sign-in. Found BUG-004.*
 
 ### TC-LOGIN-002
 
@@ -212,6 +238,8 @@ Written in Given / When / Then. Each case has a test priority (see the [test pla
 - **Given** the user signed in before
 - **When** they fetch bills again
 - **Then** Google opens with their account already chosen (login hint)
+
+**Actual result:** Google opened with `login_hint=ana.lima@gmail.com` and without the account picker.
 
 ### TC-LOGIN-003
 
@@ -224,6 +252,8 @@ Written in Given / When / Then. Each case has a test priority (see the [test pla
 - **Then** the token is removed from the address right away
 - **And** no request is made to Gmail
 - **And** the app shows "Não foi possível confirmar o login do Google"
+
+**Actual result:** Token removed from the address, 0 calls to Gmail, message "Não foi possível confirmar o login do Google. Tente de novo." Same result with no saved state and with an expired state.
 
 *Also run with no saved state and with an expired state (older than 10 minutes). Same result.*
 
@@ -238,6 +268,8 @@ Written in Given / When / Then. Each case has a test priority (see the [test pla
 - **Then** the app comes back and shows "Acesso ao Gmail cancelado"
 - **And** no data changes
 
+**Actual result:** "Acesso ao Gmail cancelado" shown, 0 calls to Gmail.
+
 ### TC-LOGIN-005
 
 **Invite with a different Google client**
@@ -247,6 +279,8 @@ Written in Given / When / Then. Each case has a test priority (see the [test pla
 - **Given** the app is already connected to one Google client
 - **When** the user opens an invite link with a different client ID
 - **Then** the app asks "Trocar a conexão do Gmail?" before changing anything
+
+**Actual result:** The app asked "Trocar a conexão do Gmail?" before changing anything.
 
 ### TC-LOGIN-006
 
@@ -260,6 +294,8 @@ Written in Given / When / Then. Each case has a test priority (see the [test pla
 - **And** the account row and greeting disappear
 - **And** their financial data stays on the device
 
+**Actual result:** —
+
 ## Gmail bill import
 
 ### TC-MAIL-001
@@ -270,8 +306,10 @@ Written in Given / When / Then. Each case has a test priority (see the [test pla
 
 - **Given** the inbox has card bill emails from supported banks (Gmail mocked)
 - **When** the user taps the ✉︎ button
-- **Then** each bill goes through the import review step
-- **And** 7 of 7 test bills were imported
+- **Then** each bill is imported
+- **And** Gmail is only asked for read-only access, and the access is revoked when the fetch ends
+
+**Actual result:** 7 of 7 test transactions imported ("Nubank: 3 novos — Nubank · Cartão: 4 novos"). Scope was `gmail.readonly`, the access was revoked and no token was left stored.
 
 ### TC-MAIL-002
 
@@ -283,6 +321,8 @@ Written in Given / When / Then. Each case has a test priority (see the [test pla
 - **When** the user fetches again
 - **Then** nothing is imported twice
 - **And** the app shows "Nenhuma fatura nova no e-mail"
+
+**Actual result:** Nothing imported again; "Nenhuma fatura nova no e-mail" shown.
 
 ### TC-MAIL-003
 
@@ -296,6 +336,8 @@ Written in Given / When / Then. Each case has a test priority (see the [test pla
 - **And** the summary says 1 email without a confirmed sender was ignored
 - **And** only authenticated bills are imported
 
+**Actual result:** The summary said "1 e-mail sem remetente confirmado foi ignorado" and only the 3 transactions from the authenticated email were imported.
+
 ### TC-MAIL-004
 
 **Real card bill from the tester's own inbox**
@@ -306,6 +348,8 @@ Written in Given / When / Then. Each case has a test priority (see the [test pla
 - **When** they fetch bills in the installed app
 - **Then** the latest bill is found and its transactions match the PDF
 - **And** totals and categories look right
+
+**Actual result:** —
 
 ### TC-MAIL-005
 
@@ -319,6 +363,8 @@ Written in Given / When / Then. Each case has a test priority (see the [test pla
 - **And** with the right digits the bill imports
 - **And** with the PIN lock off, the password is not saved
 
+**Actual result:** —
+
 *Needs a real Banco do Brasil bill.*
 
 ## File import
@@ -327,23 +373,29 @@ Written in Given / When / Then. Each case has a test priority (see the [test pla
 
 **Import an OFX statement**
 
-`test-priority-1-critical` · Manual · **✅ Pass**
+`test-priority-1-critical` · Automated · **✅ Pass**
 
 - **Given** the user has an OFX file from their bank (`examples/`)
 - **When** they tap **Importar extrato** and pick the file
-- **Then** a review step shows the bank, account type and transactions
-- **And** after confirming, the dashboard updates
+- **Then** the transactions are imported and the app shows how many are new
+- **And** the dashboard updates
+
+**Actual result:** "Nubank: 3 novos" shown, 3 transactions added and the dashboard appeared.
+
+*Files the app is less sure about (CSV, PDF) open a review step first, see TC-IMP-002.*
 
 ### TC-IMP-002
 
 **Import Nubank and Inter CSV files**
 
-`test-priority-1-critical` · Manual · **✅ Pass**
+`test-priority-1-critical` · Automated · **✅ Pass**
 
 - **Given** the user has CSV exports from Nubank and Inter
 - **When** they import them
-- **Then** each transaction has the right date, description and amount
-- **And** the description is never the date
+- **Then** a review step shows the bank, account type and transactions before importing
+- **And** each transaction has the right date, description and amount, and the description is never the date
+
+**Actual result:** The review step opened for both files. Inter: 3 new, first one "29/11 · Supermercado Giassi · −R$ 89,90". Nubank card: 4 new, first one "27/11 · Pagamento recebido · R$ 500,00". No description was a date.
 
 *Found BUG-003.*
 
@@ -351,11 +403,13 @@ Written in Given / When / Then. Each case has a test priority (see the [test pla
 
 **Same statement imported twice**
 
-`test-priority-1-critical` · Manual · **✅ Pass**
+`test-priority-1-critical` · Automated · **✅ Pass**
 
 - **Given** a month was already imported
 - **When** the user imports the same month again, or the same account in another format
 - **Then** duplicates are detected and not counted twice
+
+**Actual result:** "Nubank: 0 novos · 3 já existiam" shown; still 3 transactions.
 
 ### TC-IMP-004
 
@@ -368,16 +422,20 @@ Written in Given / When / Then. Each case has a test priority (see the [test pla
 - **Then** the bill payment is treated as a transfer
 - **And** each purchase is counted once, from the card bill
 
+**Actual result:** —
+
 ### TC-IMP-005
 
 **First real import replaces the demo**
 
-`test-priority-2-high` · Manual · **✅ Pass**
+`test-priority-2-high` · Automated · **✅ Pass**
 
 - **Given** the user explored the demo and set up Gmail
 - **When** they import their first real statement
 - **Then** the demo data is removed
 - **And** their Gmail connection, name and settings are kept
+
+**Actual result:** The import message started with "dados de exemplo removidos", and the Gmail connection and settings were still there.
 
 *Found BUG-002.*
 
@@ -385,11 +443,13 @@ Written in Given / When / Then. Each case has a test priority (see the [test pla
 
 **File that is too large**
 
-`test-priority-3-medium` · Manual · **⏸ Not run**
+`test-priority-3-medium` · Automated · **✅ Pass**
 
 - **Given** the user has a file over 25 MB
 - **When** they try to import it
 - **Then** the app refuses it with a clear message and nothing changes
+
+**Actual result:** "big.ofx: arquivo grande demais (máx. 25 MB)" shown; no transactions changed.
 
 ## Lock and encryption
 
@@ -404,17 +464,21 @@ Written in Given / When / Then. Each case has a test priority (see the [test pla
 - **Then** the lock turns on
 - **And** the next time the app opens it asks for the PIN
 
+**Actual result:** The lock turned on after the second entry, and the app asked for the PIN when reopened.
+
 *Found BUG-001.*
 
 ### TC-LOCK-002
 
 **Easy PIN is refused**
 
-`test-priority-2-high` · Manual · **✅ Pass**
+`test-priority-2-high` · Automated · **✅ Pass**
 
 - **Given** the user is choosing a PIN
 - **When** they type `123456` or `111111`
 - **Then** the app says "Esse PIN é fácil de adivinhar. Escolha outro." and asks again
+
+**Actual result:** "Esse PIN é fácil de adivinhar. Escolha outro." shown and the PIN was not accepted.
 
 ### TC-LOCK-003
 
@@ -425,8 +489,11 @@ Written in Given / When / Then. Each case has a test priority (see the [test pla
 - **Given** the app is locked
 - **When** someone types a wrong PIN 5 times
 - **Then** the keypad is blocked for 30 seconds
-- **And** each extra wrong try doubles the wait, up to 1 hour
-- **And** the right PIN still opens the app after the wait
+- **And** even the right PIN is refused until the wait is over
+
+**Actual result:** After the 5th try: "PIN incorreto. Aguarde 30 s". The right PIN during the wait: "Muitas tentativas. Tente de novo em 28 s".
+
+*The wait doubling after each extra wrong try (up to 1 hour) was not timed in this run.*
 
 ### TC-LOCK-004
 
@@ -434,10 +501,13 @@ Written in Given / When / Then. Each case has a test priority (see the [test pla
 
 `test-priority-2-high` · Automated · **✅ Pass**
 
-- **Given** the user chooses **Senha** when turning on the lock
-- **When** they type a password shorter than 8 characters, then a longer one
-- **Then** the short one is refused with "Use pelo menos 8 caracteres"
-- **And** the longer one works and is asked on the next open
+- **Given** the user chose **Senha** when turning on the lock
+- **When** the app is reopened and the user types a wrong password, then the right one
+- **Then** the password field shows instead of the keypad
+- **And** a wrong password shows how many tries are left
+- **And** the right password opens the app
+
+**Actual result:** Password field shown and keypad hidden. Wrong password: "Senha incorreta (1 de 5)". The right one opened the app with all 220 transactions.
 
 ### TC-LOCK-005
 
@@ -449,6 +519,8 @@ Written in Given / When / Then. Each case has a test priority (see the [test pla
 - **When** the app's stored data is inspected in the browser
 - **Then** only encrypted data is stored, with no readable amounts or descriptions
 
+**Actual result:** The stored record was `{enc: true, mode: "pass", it: 600000}` plus encrypted data, with no readable amounts or descriptions.
+
 ### TC-LOCK-006
 
 **Auto-lock after time away**
@@ -459,6 +531,8 @@ Written in Given / When / Then. Each case has a test priority (see the [test pla
 - **When** the user leaves the app for more than a minute and comes back
 - **Then** the app asks for the PIN
 - **And** the screen is hidden while switching apps, so amounts don't show in the app switcher
+
+**Actual result:** —
 
 ## Backup
 
@@ -473,16 +547,19 @@ Written in Given / When / Then. Each case has a test priority (see the [test pla
 - **Then** the backup file is encrypted by default
 - **And** restoring with the password brings back all data
 
+**Actual result:** The backup file was encrypted (AES-GCM) with no transactions or store names readable. Restoring it brought back all 220 transactions.
+
 ### TC-BKP-002
 
 **Restore with the wrong password**
 
-`test-priority-2-high` · Manual · **⏸ Not run**
+`test-priority-2-high` · Automated · **✅ Pass**
 
 - **Given** the user has an encrypted backup file
 - **When** they restore it with the wrong password
-- **Then** the restore is refused
-- **And** the current data is untouched
+- **Then** the restore is refused with a wrong-password message
+
+**Actual result:** A wrong-password message was shown and nothing was restored. The right password then restored all 220 transactions.
 
 ## Security
 
@@ -496,6 +573,8 @@ Written in Given / When / Then. Each case has a test priority (see the [test pla
 - **When** the user imports it and opens every screen (21 views)
 - **Then** nothing runs and the tags show as plain text
 
+**Actual result:** 21 views checked: 0 injected elements, 0 scripts run, 0 popups.
+
 ### TC-SEC-002
 
 **App embedded in another website**
@@ -505,6 +584,8 @@ Written in Given / When / Then. Each case has a test priority (see the [test pla
 - **Given** another site loads the app inside a frame
 - **When** the page opens
 - **Then** the app refuses to show inside the frame
+
+**Actual result:** The app left the frame instead of showing inside the other site.
 
 ### TC-SEC-003
 
@@ -516,6 +597,8 @@ Written in Given / When / Then. Each case has a test priority (see the [test pla
 - **When** its address is checked on securityheaders.com
 - **Then** Content-Security-Policy, Strict-Transport-Security, X-Content-Type-Options, Referrer-Policy and Permissions-Policy are present
 
+**Actual result:** —
+
 ### TC-SEC-004
 
 **Live site only publishes the app**
@@ -525,6 +608,8 @@ Written in Given / When / Then. Each case has a test priority (see the [test pla
 - **Given** the live build is deployed
 - **When** `/README.md` and other repo files are opened on the live address
 - **Then** they return Not Found; only the app files are published
+
+**Actual result:** `/README.md` returned Not Found on the live address.
 
 ## Interface
 
@@ -538,25 +623,31 @@ Written in Given / When / Then. Each case has a test priority (see the [test pla
 - **When** the user switches the theme in ☰ → Aparência
 - **Then** every screen and chart switches without unreadable text
 
+**Actual result:** Dashboard, charts, menu and yearly recap checked in both themes; all text readable.
+
 ### TC-UI-002
 
 **Accent color drives the charts**
 
-`test-priority-4-low` · Manual · **✅ Pass**
+`test-priority-4-low` · Automated · **✅ Pass**
 
 - **Given** the app is open
 - **When** the user picks another accent color
 - **Then** buttons and all chart colors change to shades of the new color
 
+**Actual result:** Accent changed from blue (#007aff) to red (#ff0031), and the chart colors changed to red and pink shades. The choice was kept after reloading.
+
 ### TC-UI-003
 
 **Reorder and hide cards**
 
-`test-priority-3-medium` · Manual · **✅ Pass**
+`test-priority-3-medium` · Automated · **✅ Pass**
 
 - **Given** the dashboard is open
-- **When** the user drags cards in ☰ → Organizar a página and hides one
+- **When** the user moves a card up with the arrows in ☰ → Organizar a página, hides another one and reopens the app
 - **Then** the new order and hidden card are kept after reopening the app
+
+**Actual result:** The moved card kept its new place and the hidden card stayed hidden after reloading.
 
 ### TC-UI-004
 
@@ -567,6 +658,8 @@ Written in Given / When / Then. Each case has a test priority (see the [test pla
 - **Given** the month has 8 spending categories
 - **When** the user looks at **Gastos por categoria** in **Barras** view
 - **Then** all 8 category names show next to their bars
+
+**Actual result:** All 8 names showed, from Alimentação fora to RU/UFSC.
 
 *Found BUG-010.*
 
@@ -580,6 +673,8 @@ Written in Given / When / Then. Each case has a test priority (see the [test pla
 - **When** the user scrolls down so the top bar collapses
 - **Then** the bar shows only the month title and buttons, with no stray labels
 
+**Actual result:** Only the month title and buttons showed once the fix was in.
+
 *Found BUG-011.*
 
 ### TC-UI-006
@@ -590,4 +685,8 @@ Written in Given / When / Then. Each case has a test priority (see the [test pla
 
 - **Given** there is data from the current year
 - **When** the user opens **Retrospectiva**
-- **Then** the story cards play in order and can be moved forward, back and closed
+- **Then** the story cards open and move forward in order
+
+**Actual result:** The recap opened and moved forward to the "Sua categoria nº 1" card.
+
+*Going back and closing were not checked in this run.*

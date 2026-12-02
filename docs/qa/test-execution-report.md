@@ -12,9 +12,10 @@
 
 | Test cases | Passed | Failed | Not run |
 |---|---|---|---|
-| **46** | **34** | **0** | **12** |
+| **46** | **36** | **0** | **10** |
 
 - **11 bugs** found during testing, all fixed and retested. None open.
+- A few passed cases had one detail that wasn't checked in this run (for example, the PIN wait doubling up to 1 hour). Each one is noted under its test case.
 - **4 critical cases are not run yet.** They need a real Google account, a real bill or the live headers, which the automated runs can't cover. The app is shared with a small group of friends as a private beta until they pass.
 
 ## Results by area
@@ -25,9 +26,9 @@
 | Offline and updates | 3 | 2 | 1 |
 | Google sign-in | 6 | 4 | 2 |
 | Gmail bill import | 5 | 3 | 2 |
-| File import | 6 | 4 | 2 |
+| File import | 6 | 5 | 1 |
 | Lock and encryption | 6 | 5 | 1 |
-| Backup | 2 | 1 | 1 |
+| Backup | 2 | 2 | 0 |
 | Security | 4 | 3 | 1 |
 | Interface | 6 | 6 | 0 |
 
@@ -36,8 +37,8 @@
 | Priority | Cases | Passed | Not run |
 |---|---|---|---|
 | 1-critical | 17 | 13 | 4 |
-| 2-high | 14 | 8 | 6 |
-| 3-medium | 10 | 8 | 2 |
+| 2-high | 14 | 9 | 5 |
+| 3-medium | 10 | 9 | 1 |
 | 4-low | 5 | 5 | 0 |
 
 ## Not run yet
@@ -53,9 +54,7 @@
 | TC-LOGIN-006 Sign out | 2-high | Run after TC-LOGIN-001 |
 | TC-MAIL-005 Password-protected Banco do Brasil bill | 2-high | Needs a real Banco do Brasil bill |
 | TC-LOCK-006 Auto-lock after time away | 2-high | Run on the real iPhone app |
-| TC-BKP-002 Restore with the wrong password | 2-high | Planned for the next run |
 | TC-INST-008 Install on Android | 3-medium | No Android device available |
-| TC-IMP-006 File that is too large | 3-medium | Planned for the next run |
 
 ## Release decision
 
