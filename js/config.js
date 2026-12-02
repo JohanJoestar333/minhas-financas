@@ -5,5 +5,5 @@
 const CONFIG = {
   // ID do cliente OAuth do Google (tipo "Aplicativo da Web"). Não é segredo: pode ficar no código.
   // Deixe vazio para cada pessoa configurar a própria chave em ☰ → Configurar Gmail.
-  googleClientId: '',
+  googleClientId: '66073423047-20i6v6lrp27ip9la6camq3kjhre7fcah.apps.googleusercontent.com',
 };
