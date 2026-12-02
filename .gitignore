@@ -1,0 +1,18 @@
+# ── Nunca suba extratos, faturas ou backups reais ──
+*.pdf
+*.ofx
+*.qfx
+*.csv
+*.json
+financas-backup-*
+lancamentos-*
+# ...exceto os arquivos de exemplo (fictícios)
+!examples/*
+
+# Sistema e ferramentas
+.DS_Store
+node_modules/
+package-lock.json
+test-results/
+playwright-report/
+tmp-video/

@@ -1,0 +1,7 @@
+Extrato Conta Corrente
+Conta;12345
+
+Data Lançamento;Descrição;Valor;Saldo
+28/11/2026;Pix enviado: "Cp :1234-FULANO";-1.234,56;2.000,00
+29/11/2026;Supermercado Giassi;-89,90;1.910,10
+30/11/2026;Pix recebido;300,00;2.210,10

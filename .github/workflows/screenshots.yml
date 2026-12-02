@@ -1,0 +1,31 @@
+# Gera as capturas de tela e o GIF do README com Chart.js de verdade.
+# Rode em: Actions → Screenshots → Run workflow
+name: Screenshots
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  screenshots:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Bibliotecas (se ainda não estiverem no repositório)
+        run: test -s vendor/chart.umd.min.js || sh scripts/vendor.sh
+      - name: Instalar Playwright
+        run: npm install --no-save playwright@1 && npx playwright install --with-deps chromium
+      - name: Gerar capturas e GIF
+        run: node scripts/screenshots.mjs
+      - name: Salvar no repositório
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add docs/screenshots vendor
+          git commit -m "Atualiza capturas de tela do README" || echo "Nada mudou"
+          git push
